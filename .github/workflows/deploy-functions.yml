@@ -1,0 +1,57 @@
+name: Deploy Supabase Edge Functions
+
+# Manual only. Requires repo secret SUPABASE_ACCESS_TOKEN
+# (Supabase dashboard -> Account -> Access Tokens). Optional repo secrets
+# KONNECT_API_KEY / KONNECT_WALLET_ID are pushed to function secrets when set.
+on:
+  workflow_dispatch:
+    inputs:
+      konnect_env:
+        description: "Konnect environment"
+        type: choice
+        options: [sandbox, production]
+        default: sandbox
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: jgbfpvfbbamrqicnnayd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Check access token present
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::Repo secret SUPABASE_ACCESS_TOKEN is not set."
+            exit 1
+          fi
+      - name: Set function secrets (non-Konnect)
+        run: |
+          supabase secrets set --project-ref "$PROJECT_REF" \
+            PUBLIC_SITE_URL=https://winenelka.github.io \
+            ALLOWED_ORIGINS=https://winenelka.github.io,http://localhost:5173 \
+            KONNECT_ENV=${{ inputs.konnect_env }}
+      - name: Set Konnect secrets if provided
+        env:
+          KONNECT_API_KEY: ${{ secrets.KONNECT_API_KEY }}
+          KONNECT_WALLET_ID: ${{ secrets.KONNECT_WALLET_ID }}
+        run: |
+          if [ -n "$KONNECT_API_KEY" ] && [ -n "$KONNECT_WALLET_ID" ]; then
+            supabase secrets set --project-ref "$PROJECT_REF" \
+              KONNECT_API_KEY="$KONNECT_API_KEY" \
+              KONNECT_WALLET_ID="$KONNECT_WALLET_ID"
+            echo "Konnect secrets set."
+          else
+            echo "Konnect secrets not set yet - checkout will fail until they are."
+          fi
+      - name: Deploy functions
+        run: |
+          supabase functions deploy create-checkout --project-ref "$PROJECT_REF"
+          supabase functions deploy reveal-contact --project-ref "$PROJECT_REF"
+          supabase functions deploy konnect-webhook --project-ref "$PROJECT_REF" --no-verify-jwt
+      - name: List functions
+        run: supabase functions list --project-ref "$PROJECT_REF"
