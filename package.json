@@ -1,0 +1,35 @@
+{
+  "name": "winenelka",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Win Nalqa — Tunisian services marketplace (AR/FR)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "eslint src --ext .js,.jsx",
+    "sitemap": "node scripts/generate-sitemap.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "vite": "^6.0.5"
+  },
+  "browserslist": [
+    "> 0.3%",
+    "last 3 versions",
+    "Android >= 7",
+    "iOS >= 12",
+    "not dead"
+  ]
+}

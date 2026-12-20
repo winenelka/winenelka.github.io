@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /billing
+Disallow: /settings
+Disallow: /saved
+Disallow: /reset-password
+
+Sitemap: https://winenelka.github.io/sitemap.xml
