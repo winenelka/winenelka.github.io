@@ -34,7 +34,21 @@ export default function Pricing() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Free-launch mode: everything is free until the provider database is big.
+  // No checkout is attempted; paid plans return later with Konnect.
+  const FREE_LAUNCH = true;
+
   async function choose(planRow) {
+    if (FREE_LAUNCH) {
+      if (!user) { openAuth({ role: 'provider', mode: 'signup' }); return; }
+      if (profile?.role === 'provider' || profile?.role === 'admin') {
+        navigate('/dashboard/profile');
+      } else {
+        notify(t('pricing.freeLaunch'), 'info');
+        navigate('/dashboard/profile');
+      }
+      return;
+    }
     if (!user) { openAuth({ role: 'provider', mode: 'signup' }); return; }
     if (profile?.role !== 'provider') {
       notify(t('dash.notProvider'), 'error');
@@ -96,10 +110,12 @@ export default function Pricing() {
                   <h2>{locale === 'fr' ? p.name_fr : p.name_ar}</h2>
                   <p className="plan-tagline">{locale === 'fr' ? p.tagline_fr : p.tagline_ar}</p>
                   <div className="plan-price">
-                    <b>{price === 0 ? t('pricing.free') : formatTnd(price, locale)}</b>
+                    <b>{FREE_LAUNCH || price === 0 ? t('pricing.free') : formatTnd(price, locale)}</b>
                     {price > 0 ? (
                       <small>
-                        {p.duration_days === 30 ? t('pricing.perMonth') : t('pricing.perPeriod', { n: p.duration_days })}
+                        {FREE_LAUNCH
+                          ? t('pricing.futurePrice', { price: formatTnd(price, locale) })
+                          : (p.duration_days === 30 ? t('pricing.perMonth') : t('pricing.perPeriod', { n: p.duration_days }))}
                       </small>
                     ) : null}
                   </div>
@@ -115,9 +131,10 @@ export default function Pricing() {
                     onClick={() => choose(p)}
                     className="full"
                   >
-                    {isCurrent ? t('pricing.current')
-                      : price === 0 ? t('pricing.choose')
-                        : t('billing.pay', { price: formatTnd(price, locale) })}
+                    {FREE_LAUNCH ? t('pricing.registerFree')
+                      : isCurrent ? t('pricing.current')
+                        : price === 0 ? t('pricing.choose')
+                          : t('billing.pay', { price: formatTnd(price, locale) })}
                   </Button>
                 </article>
               );
@@ -133,8 +150,8 @@ export default function Pricing() {
                     <h3>{locale === 'fr' ? p.name_fr : p.name_ar}</h3>
                     <p className="plan-tagline">{locale === 'fr' ? p.tagline_fr : p.tagline_ar}</p>
                     <div className="plan-price">
-                      <b>{formatTnd(p.price_tnd, locale)}</b>
-                      <small>{t('pricing.oneTime')}</small>
+                      <b>{FREE_LAUNCH ? t('pricing.free') : formatTnd(p.price_tnd, locale)}</b>
+                      <small>{FREE_LAUNCH ? t('pricing.futurePrice', { price: formatTnd(p.price_tnd, locale) }) : t('pricing.oneTime')}</small>
                     </div>
                     <ul className="plan-features">
                       {((locale === 'fr' ? p.features_fr : p.features_ar) ?? []).map((f) => (
@@ -142,7 +159,7 @@ export default function Pricing() {
                       ))}
                     </ul>
                     <Button variant="outline" loading={pending === p.code} onClick={() => choose(p)} className="full">
-                      {t('billing.pay', { price: formatTnd(p.price_tnd, locale) })}
+                      {FREE_LAUNCH ? t('pricing.registerFree') : t('billing.pay', { price: formatTnd(p.price_tnd, locale) })}
                     </Button>
                   </article>
                 ))}
