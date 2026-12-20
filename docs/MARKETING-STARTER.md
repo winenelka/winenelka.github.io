@@ -32,12 +32,12 @@ providers, free client contact, reviews tied to real jobs. Before any
 comparative claim, check their public site and only state what is
 verifiable that day. Never disparage; "compare and choose" is the tone.
 
-Cold-start focus (from LAUNCH.md): **Grand Tunis** (Tunis, Ariana,
+Cold-start focus (from LAUNCH.md): **Toute la Tunisie** (Tunis, Ariana,
 Ben Arous, Manouba) × 5 trades — plumbing, electrical, AC/cooling,
 painting, locksmith. Target: first 50 founding providers, recruited by
 hand, before pushing client acquisition.
 
-## 2. First-50-providers recruitment plan (Grand Tunis, 5 trades)
+## 2. First-50-providers recruitment plan (Toute la Tunisie, 5 trades)
 
 Goal mix (10 per trade): plomberie, électricité, climatisation, peinture,
 serrurerie. Spread across the 4 wilayas, denser in Tunis + Ariana.
@@ -45,7 +45,7 @@ serrurerie. Spread across the 4 wilayas, denser in Tunis + Ariana.
 Where to find them (organic, in person beats online):
 
 1. **Walk-ins**: hardware/electrical/plumbing supply shops (quincailleries)
-   in Grand Tunis — artisans buy there daily; ask the shopkeeper who they
+   in Toute la Tunisie — artisans buy there daily; ask the shopkeeper who they
    recommend, leave a one-page flyer with QR code to the site.
 2. **Facebook groups**: neighbourhood groups (La Marsa, Ariana, Ben Arous,
    Manouba, Bardo, El Mourouj…) and trade groups; value-first posts
@@ -77,7 +77,7 @@ no payment asked outside the platform, ever.
 > سبّاك، كهربائي، تكييف، دهّان، قفّال…
 > للحريف: البحث والاتصال مجاني بالكامل.
 > للحرفي: التسجيل مجاني، ملفك يظهر للحرفاء، و3 أرقام حرفاء مجاناً كل شهر.
-> نبداوا بتونس الكبرى، والتسجيل مفتوح للجميع من توّا:
+> نبداوا بتونس الكل، والتسجيل مفتوح للجميع من توّا:
 > https://winenelka.github.io/?lang=ar
 > شنوّة أكثر خدمة تلوّج عليها وما تلقاهاش؟ قولنا في التعليقات 👇
 
@@ -86,7 +86,7 @@ no payment asked outside the platform, ever.
 > السلام عليكم، أنا [الاسم] من [الحومة]. قاعدين نبنيو في منصة تونسية
 > اسمها «وين نلقى؟» باش الحريف يلقى حرفي قريب منه بأسعار واضحة،
 > والتقييمات تجي كان من خدمات متمّمة فعلاً.
-> إذا كنت حرفي (سباكة، كهرباء، تكييف، دهان، أقفال) في تونس الكبرى،
+> إذا كنت حرفي (سباكة، كهرباء، تكييف، دهان، أقفال) في تونس الكل،
 > التسجيل مجاني وتكون من الأوائل اللي يظهروا: https://winenelka.github.io/?lang=ar
 > وإذا كنت حريف: شنوّة الخدمة اللي ديما تلوّج عليها؟ نحب نسمع منكم.
 > (إذا المنشور ما يناسبش قواعد القروب، نحّيه بلا مشكل 🙏)
@@ -99,7 +99,7 @@ no payment asked outside the platform, ever.
 > Pour les clients : recherche et contact 100 % gratuits.
 > Pour les pros : inscription gratuite, profil public et 3 contacts
 > clients offerts chaque mois, sans carte bancaire.
-> On démarre par le Grand Tunis : https://winenelka.github.io/?lang=fr
+> On démarre par le Toute la Tunisie : https://winenelka.github.io/?lang=fr
 > Artisans du groupe, vos avis m'intéressent — qu'est-ce qui vous ferait
 > rejoindre une plateforme comme celle-ci ?
 
@@ -117,7 +117,7 @@ no payment asked outside the platform, ever.
 ### WhatsApp — derja/AR (only to publicly advertised numbers)
 
 > السلام [الاسم]، أنا [اسمك] من منصة «وين نلقى؟». شفت إعلانك لـ[المهنة]
-> في [الولاية]. قاعدين نسجّلوا في أول حرفيين في تونس الكبرى، والتسجيل
+> في [الولاية]. قاعدين نسجّلوا في أول حرفيين في تونس الكل، والتسجيل
 > مجاني: ملف عمومي + 3 أرقام حرفاء مجاناً كل شهر، بلا بطاقة بنكية.
 > تنجم تسجّل وحدك في دقيقتين: https://winenelka.github.io/?lang=ar
 > ولا نعاونك نكمّل ملفك. إذا ما يهمّكش، قولّي «لا» وما نعاودش نكلمك. شكراً 🙏
@@ -126,7 +126,7 @@ no payment asked outside the platform, ever.
 
 > Bonjour [Nom], je suis [votre nom] de la plateforme « Win Nalqa ».
 > J'ai vu votre annonce de [métier] à [gouvernorat]. Nous inscrivons les
-> premiers artisans du Grand Tunis : inscription gratuite, profil public
+> premiers artisans du Toute la Tunisie : inscription gratuite, profil public
 > et 3 contacts clients offerts chaque mois, sans carte bancaire.
 > Inscription en 2 minutes : https://winenelka.github.io/?lang=fr
 > Je peux aussi vous aider à compléter votre profil. Si ça ne vous
@@ -134,7 +134,7 @@ no payment asked outside the platform, ever.
 
 ### Email — FR/AR subject + body
 
-Subject: `Inscription gratuite — premiers artisans Win Nalqa (Grand Tunis)`
+Subject: `Inscription gratuite — premiers artisans Win Nalqa (Toute la Tunisie)`
 
 > Bonjour [Nom],
 >
@@ -145,7 +145,7 @@ Subject: `Inscription gratuite — premiers artisans Win Nalqa (Grand Tunis)`
 > bancaire). Les plans payants sont optionnels et annoncés : Essentiel
 > 19 DT/mois, Pro 39 DT/mois.
 >
-> Nous constituons la première liste dans le Grand Tunis (plomberie,
+> Nous constituons la première liste dans le Toute la Tunisie (plomberie,
 > électricité, climatisation, peinture, serrurerie) et votre profil y a
 > sa place : https://winenelka.github.io/?lang=fr
 >
@@ -188,7 +188,7 @@ from real onboarding (with permission). Every post ends with one question.
 | 15–17 | Trust | Post on protected numbers + reviews-only-from-real-jobs; FAQ post (top 3 questions). |
 | 18–21 | Recruit | Second wave groups (other delegations); follow up once with non-replies; complete incomplete profiles. |
 | 22–24 | First profiles | With permission, spotlight real founding providers (photo, trade, wilaya, starting price) — only real data. |
-| 25–27 | Client teaser | "Grand Tunis list is filling" post naming trades/zones covered (real counts only); search tips post (sabbak/plombier/سبّاك). |
+| 25–27 | Client teaser | "Toute la Tunisie list is filling" post naming trades/zones covered (real counts only); search tips post (sabbak/plombier/سبّاك). |
 | 28–30 | Client launch | Client posts (section 5) on Page + groups; ask every founding provider to share; collect first reviews after real jobs. |
 
 Metrics to watch (honest, internal): profiles completed per trade/wilaya,
