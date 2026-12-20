@@ -70,7 +70,7 @@ export default function Requests() {
       {isProvider ? (
         <Notice tone="info" title={locale === 'fr' ? 'Pour les professionnels' : 'للمهنيين'}>
           {locale === 'fr'
-            ? 'Repondez a une demande en contactant le client depuis son profil ; la demande est enregistree comme un contact.'
+            ? 'Répondez à une demande en contactant le client depuis son profil ; la demande est enregistrée comme un contact.'
             : 'جاوب على الطلب عبر الاتصال بالحريف. التواصل يتسجّل كطلب في لوحتك.'}
         </Notice>
       ) : null}

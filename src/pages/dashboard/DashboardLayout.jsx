@@ -44,7 +44,7 @@ export default function DashboardLayout() {
           icon={Wrench}
           title={t('dash.notProvider')}
           body={locale === 'fr'
-            ? 'Votre compte est un compte client. Creez un compte professionnel pour proposer vos services.'
+            ? 'Votre compte est un compte client. Créez un compte professionnel pour proposer vos services.'
             : 'حسابك حساب حريف. أنشئ حساباً مهنياً باش تقدّم خدماتك.'}
           action={<Button onClick={() => navigate('/pricing')}>{t('nav.pricing')}</Button>}
         />

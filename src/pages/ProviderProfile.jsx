@@ -44,7 +44,7 @@ export default function ProviderProfile() {
   useSeo({
     title: provider ? `${provider.display_name} — ${headline}${wilaya ? `, ${wilaya}` : ''}` : t('error.loading'),
     description: provider
-      ? `${headline}${wilaya ? ` ${locale === 'fr' ? 'a' : 'في'} ${wilaya}` : ''}. ${pick(provider, 'bio').slice(0, 140)}`
+      ? `${headline}${wilaya ? ` ${locale === 'fr' ? 'à' : 'في'} ${wilaya}` : ''}. ${pick(provider, 'bio').slice(0, 140)}`
       : t('app.meta.description'),
     locale,
     noIndex: !provider,
@@ -55,7 +55,7 @@ export default function ProviderProfile() {
     if (!user) { openAuth({ mode: 'login' }); return; }
     try {
       await reportProfile(user.id, { providerId: provider.id, reason: reportReason, details: reportDetails });
-      notify(locale === 'fr' ? 'Signalement envoye' : 'تم إرسال التبليغ', 'success');
+      notify(locale === 'fr' ? 'Signalement envoyé' : 'تم إرسال التبليغ', 'success');
       setReportOpen(false);
       setReportDetails('');
     } catch { notify(t('error.generic'), 'error'); }
@@ -230,7 +230,7 @@ export default function ProviderProfile() {
               <option value="abusive">{locale === 'fr' ? 'Comportement abusif' : 'سلوك مسيء'}</option>
               <option value="unreachable">{locale === 'fr' ? 'Injoignable' : 'ما يجاوبش'}</option>
               <option value="price_gouging">{locale === 'fr' ? 'Prix abusifs' : 'أسعار مبالغ فيها'}</option>
-              <option value="wrong_category">{locale === 'fr' ? 'Mauvaise categorie' : 'تصنيف خاطئ'}</option>
+              <option value="wrong_category">{locale === 'fr' ? 'Mauvaise catégorie' : 'تصنيف خاطئ'}</option>
               <option value="other">{locale === 'fr' ? 'Autre' : 'أخرى'}</option>
             </select>
           </label>

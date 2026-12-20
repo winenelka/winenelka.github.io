@@ -12,11 +12,11 @@ const CLIENT_STEPS = {
     ['05', 'قيّم تجربتك', 'كي تكمل الخدمة، قيّم المهني. التقييمات تجي كان من خدمات متمّمة.'],
   ],
   fr: [
-    ['01', 'Cherchez le service', 'Tapez en arabe, en francais ou en lettres latines : "سباك", "plombier" et "sabbak" fonctionnent tous.'],
-    ['02', 'Filtrez', 'Choisissez le gouvernorat, la note et la disponibilite pour trouver le plus proche.'],
-    ['03', 'Consultez le profil', 'Services, tarifs et avis. Les prix sont affiches a l avance.'],
-    ['04', 'Contactez directement', 'Connectez-vous et le numero apparait. Entierement gratuit pour les clients.'],
-    ['05', 'Laissez un avis', 'Une fois le travail fait, notez le professionnel. Seuls les travaux realises donnent droit a un avis.'],
+    ['01', 'Cherchez le service', 'Tapez en arabe, en français ou en lettres latines : "سباك", "plombier" et "sabbak" fonctionnent tous.'],
+    ['02', 'Filtrez', 'Choisissez le gouvernorat, la note et la disponibilité pour trouver le plus proche.'],
+    ['03', 'Consultez le profil', 'Services, tarifs et avis. Les prix sont affichés à l’avance.'],
+    ['04', 'Contactez directement', 'Connectez-vous et le numéro apparaît. Entièrement gratuit pour les clients.'],
+    ['05', 'Laissez un avis', 'Une fois le travail fait, notez le professionnel. Seuls les travaux réalisés donnent droit à un avis.'],
   ],
 };
 
@@ -30,12 +30,12 @@ const PROVIDER_STEPS = {
     ['06', 'ابنِ تقييمك', 'علّم الخدمات المتمّمة باش الحرفاء ينجموا يقيّموك.'],
   ],
   fr: [
-    ['01', 'Creez un compte pro', 'Choisissez "Je propose des services" a l inscription.'],
-    ['02', 'Completez votre profil', 'Nom, metier, gouvernorat et telephone. Un profil incomplet n apparait pas.'],
-    ['03', 'Ajoutez services et tarifs', 'Un prix par service. La clarte attire plus de clients.'],
-    ['04', 'Recevez les demandes', 'Chaque client qui demande a vous contacter arrive dans votre tableau de bord.'],
-    ['05', 'Debloquez les numeros', 'Le plan gratuit donne 3 numeros par mois. L abonnement en donne plus, et un meilleur classement.'],
-    ['06', 'Construisez votre note', 'Marquez les travaux realises pour que les clients puissent vous noter.'],
+    ['01', 'Créez un compte pro', 'Choisissez "Je propose des services" à l’inscription.'],
+    ['02', 'Complétez votre profil', 'Nom, métier, gouvernorat et téléphone. Un profil incomplet n’apparaît pas.'],
+    ['03', 'Ajoutez services et tarifs', 'Un prix par service. La clarté attire plus de clients.'],
+    ['04', 'Recevez les demandes', 'Chaque client qui demande à vous contacter arrive dans votre tableau de bord.'],
+    ['05', 'Débloquez les numéros', 'Le plan gratuit donne 3 numéros par mois. L’abonnement en donne plus, et un meilleur classement.'],
+    ['06', 'Construisez votre note', 'Marquez les travaux réalisés pour que les clients puissent vous noter.'],
   ],
 };
 

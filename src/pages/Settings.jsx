@@ -84,7 +84,7 @@ export default function Settings() {
       <p className="muted small">
         {darkMode || largeText ? '' : null}
         {locale === 'fr'
-          ? 'Vos preferences d affichage sont enregistrees sur cet appareil.'
+          ? 'Vos préférences d’affichage sont enregistrées sur cet appareil.'
           : 'تفضيلات العرض محفوظة على هذا الجهاز.'}
       </p>
     </main>

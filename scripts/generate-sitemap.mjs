@@ -36,9 +36,11 @@ if (url && key) {
   try {
     const supabase = createClient(url, key, { auth: { persistSession: false } });
 
-    const { data: categories } = await supabase
+    const { data: categories, error: catErr } = await supabase
       .from('categories').select('slug').eq('is_active', true);
-    const { data: wilayas } = await supabase.from('wilayas').select('id, name_fr');
+    if (catErr) console.warn('sitemap: categories error', catErr.code, catErr.message);
+    const { data: wilayas, error: wilErr } = await supabase.from('wilayas').select('id, name_fr');
+    if (wilErr) console.warn('sitemap: wilayas error', wilErr.code, wilErr.message);
 
     for (const c of categories ?? []) {
       parts.push(entry(`/search?c=${c.slug}`, '0.8', 'weekly'));
@@ -48,8 +50,15 @@ if (url && key) {
     }
 
     // Public provider pages, through the same RPC the app uses.
-    const { data: providers } = await supabase
-      .rpc('search_providers', { p_limit: 60, p_offset: 0 });
+    // Full parameter set, exactly as src/lib/api.js sends it, so a broken
+    // search RPC shows up in the deploy log instead of silently on /search.
+    const { data: providers, error: rpcErr } = await supabase
+      .rpc('search_providers', {
+        p_query: null, p_category: null, p_wilaya: null, p_min_rating: 0,
+        p_available_only: false, p_verified_only: false,
+        p_limit: 60, p_offset: 0, p_ids: null,
+      });
+    if (rpcErr) console.warn('sitemap: search_providers error', rpcErr.code, rpcErr.message, rpcErr.details ?? '', rpcErr.hint ?? '');
     for (const p of providers ?? []) {
       if (p.slug) parts.push(entry(`/pro/${p.slug}`, '0.7', 'weekly'));
     }

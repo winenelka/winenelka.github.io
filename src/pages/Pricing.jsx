@@ -76,7 +76,7 @@ export default function Pricing() {
 
       <Notice tone="success" title={t('pricing.clientsFree')} icon={Users}>
         {locale === 'fr'
-          ? 'Chercher, comparer, voir un numero et contacter un pro : tout est gratuit cote client.'
+          ? 'Chercher, comparer, voir un numéro et contacter un pro : tout est gratuit côté client.'
           : 'البحث، المقارنة، كشف الرقم والاتصال بالمهني: كلّه مجاني للحريف.'}
       </Notice>
 

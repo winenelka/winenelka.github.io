@@ -179,13 +179,20 @@ p { margin: 0; }
   padding-inline: max(calc((100vw - var(--maxw)) / 2), 22px);
   position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
 }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); flex-shrink: 0; }
+.brand {
+  display: flex; align-items: center; gap: 10px; color: var(--ink);
+  flex: 0 1 auto; min-width: 0;
+}
 .brandmark {
-  width: 42px; height: 42px; background: var(--brand); color: #fff;
+  width: 42px; height: 42px; flex-shrink: 0; background: var(--brand); color: #fff;
   border-radius: var(--r-md); display: grid; place-items: center; transform: rotate(-3deg);
 }
-.brand b { display: block; font-size: 19px; }
-.brand small { display: block; color: var(--ink-3); font-size: 11px; }
+.brand > span:last-child { min-width: 0; }
+.brand b { display: block; font-size: 19px; line-height: 1.25; white-space: nowrap; }
+.brand small {
+  display: block; color: var(--ink-3); font-size: 11px; line-height: 1.45;
+  white-space: normal; overflow-wrap: break-word;
+}
 
 .toplinks { display: flex; align-items: center; gap: 2px; flex: 1; }
 .toplinks a, .mobile-nav a {

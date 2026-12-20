@@ -137,7 +137,7 @@ export default function ServicesEditor() {
               onChange={(e) => setDraft({ ...draft, description_ar: e.target.value })} maxLength={800} />
           </Field>
 
-          <Field label={locale === 'fr' ? 'Taches incluses (une par ligne)' : 'الأشغال المشمولة (واحدة في كل سطر)'}>
+          <Field label={locale === 'fr' ? 'Tâches incluses (une par ligne)' : 'الأشغال المشمولة (واحدة في كل سطر)'}>
             <textarea rows="3" value={draft.tasksText ?? (draft.tasks ?? []).join('\n')}
               onChange={(e) => setDraft({ ...draft, tasksText: e.target.value })} />
           </Field>

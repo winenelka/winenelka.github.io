@@ -28,13 +28,13 @@ const TERMS = {
   ],
   fr: [
     ['1. Qui sommes-nous', `${OPERATOR.name}, ${OPERATOR.address}, matricule : ${OPERATOR.rne}. La plateforme met en relation des clients et des prestataires en Tunisie.`],
-    ['2. Role de la plateforme', 'La plateforme est un simple intermediaire de mise en relation. Nous ne fournissons pas les prestations et ne sommes pas partie au contrat entre le client et le professionnel. Le prix, la qualite, la garantie et les delais relevent des deux parties.'],
-    ['3. Comptes professionnels', 'Le professionnel est responsable de l exactitude de son profil et de la detention des autorisations et qualifications requises. Les professions reglementees (sante, comptabilite, avocats) doivent respecter leurs regles deontologiques, y compris en matiere de publicite.'],
-    ['4. Abonnements et paiement', 'L abonnement est active apres confirmation du paiement par le prestataire de paiement. Les prix sont en dinar tunisien, taxes incluses selon la loi. L abonnement n est pas renouvele automatiquement sauf choix explicite.'],
-    ['5. Remboursement', 'Le service est numerique et fourni immediatement. Aucun remboursement apres activation, sauf defaillance technique de notre part empechant l usage : remboursement ou prolongation.'],
-    ['6. Comportements interdits', 'Fausses informations, usurpation d identite, publication de donnees de tiers, faux avis et collecte automatisee de coordonnees sont interdits. Nous pouvons suspendre ou supprimer tout compte en infraction.'],
-    ['7. Responsabilite', 'Nous ne garantissons ni la qualite ni le resultat des prestations. Notre responsabilite envers un professionnel est limitee au montant des abonnements des 3 derniers mois.'],
-    ['8. Droit applicable', 'Les presentes conditions sont soumises au droit tunisien ; les tribunaux tunisiens sont competents.'],
+    ['2. Rôle de la plateforme', 'La plateforme est un simple intermédiaire de mise en relation. Nous ne fournissons pas les prestations et ne sommes pas partie au contrat entre le client et le professionnel. Le prix, la qualité, la garantie et les délais relèvent des deux parties.'],
+    ['3. Comptes professionnels', 'Le professionnel est responsable de l’exactitude de son profil et de la détention des autorisations et qualifications requises. Les professions réglementées (santé, comptabilité, avocats) doivent respecter leurs règles déontologiques, y compris en matière de publicité.'],
+    ['4. Abonnements et paiement', 'L’abonnement est activé après confirmation du paiement par le prestataire de paiement. Les prix sont en dinar tunisien, taxes incluses selon la loi. L’abonnement n’est pas renouvelé automatiquement sauf choix explicite.'],
+    ['5. Remboursement', 'Le service est numérique et fourni immédiatement. Aucun remboursement apres activation, sauf défaillance technique de notre part empêchant l’usage : remboursement ou prolongation.'],
+    ['6. Comportements interdits', 'Fausses informations, usurpation d’identité, publication de données de tiers, faux avis et collecte automatisée de coordonnées sont interdits. Nous pouvons suspendre ou supprimer tout compte en infraction.'],
+    ['7. Responsabilité', 'Nous ne garantissons ni la qualité ni le résultat des prestations. Notre responsabilité envers un professionnel est limitée au montant des abonnements des 3 derniers mois.'],
+    ['8. Droit applicable', 'Les présentes conditions sont soumises au droit tunisien ; les tribunaux tunisiens sont compétents.'],
   ],
 };
 
@@ -51,13 +51,13 @@ const PRIVACY = {
   ],
   fr: [
     ['1. Responsable du traitement', `${OPERATOR.name} — ${OPERATOR.email}`],
-    ['2. Donnees collectees', 'E-mail et mot de passe chiffre, nom affiche, metier, gouvernorat et delegation, numero de telephone (stocke separement et non affiche sur le profil public), photos televersees, historique des demandes et paiements, donnees techniques (adresse IP, navigateur) pour la securite et la lutte contre les abus.'],
-    ['3. Base et finalites', 'Execution du service demande (mise en relation), gestion des abonnements et de la facturation, securite et anti-spam, obligations legales.'],
-    ['4. Numero de telephone', 'Votre numero n apparait pas sur le profil public. Il est transmis au client qui demande a vous contacter, et chaque divulgation est journalisee. Les professionnels ne voient le numero d un client qu apres avoir ouvert la demande.'],
-    ['5. Duree de conservation', 'Pendant la vie du compte, puis 3 ans apres la derniere activite, sous reserve des durees legales en matiere comptable.'],
-    ['6. Hebergement et transferts', 'Les donnees sont hebergees chez notre prestataire technique (Supabase) et peuvent etre traitees hors de Tunisie. Faites valider ce point par un juriste si l hebergement est dans l Union europeenne.'],
-    ['7. Vos droits', 'Acces, rectification, suppression et opposition. Ecrivez a ' + OPERATOR.email + '. Vous pouvez saisir l Instance Nationale de Protection des Donnees Personnelles (INPDP).'],
-    ['8. Cookies', 'Nous utilisons uniquement un stockage local technique pour la session et les preferences d affichage. Aucune publicite ni pistage tiers dans cette version.'],
+    ['2. Données collectées', 'E-mail et mot de passe chiffré, nom affiché, métier, gouvernorat et délégation, numéro de téléphone (stocké séparément et non affiché sur le profil public), photos téléversées, historique des demandes et paiements, données techniques (adresse IP, navigateur) pour la sécurité et la lutte contre les abus.'],
+    ['3. Base et finalités', 'Exécution du service demandé (mise en relation), gestion des abonnements et de la facturation, sécurité et anti-spam, obligations légales.'],
+    ['4. Numéro de téléphone', 'Votre numéro n’apparaît pas sur le profil public. Il est transmis au client qui demande à vous contacter, et chaque divulgation est journalisée. Les professionnels ne voient le numéro d’un client qu’après avoir ouvert la demande.'],
+    ['5. Durée de conservation', 'Pendant la vie du compte, puis 3 ans après la dernière activité, sous réserve des durées légales en matière comptable.'],
+    ['6. Hébergement et transferts', 'Les données sont hébergées chez notre prestataire technique (Supabase) et peuvent être traitées hors de Tunisie. Faites valider ce point par un juriste si l’hébergement est dans l’Union européenne.'],
+    ['7. Vos droits', 'Accès, rectification, suppression et opposition. Écrivez à ' + OPERATOR.email + '. Vous pouvez saisir l’Instance Nationale de Protection des Données Personnelles (INPDP).'],
+    ['8. Cookies', 'Nous utilisons uniquement un stockage local technique pour la session et les préférences d’affichage. Aucune publicité ni pistage tiers dans cette version.'],
   ],
 };
 
@@ -74,7 +74,7 @@ export default function Legal() {
     <main className="subpage narrow legal-page">
       <h1>{title}</h1>
       <p className="muted small">
-        {locale === 'fr' ? 'Derniere mise a jour : ' : 'آخر تحديث: '}
+        {locale === 'fr' ? 'Dernière mise à jour : ' : 'آخر تحديث: '}
         {new Date().toISOString().slice(0, 10)}
       </p>
 
