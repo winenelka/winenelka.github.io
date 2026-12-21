@@ -21,10 +21,9 @@ function detectLocale() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored && DICTS[stored]) return stored;
   } catch { /* private mode */ }
-  // A browser set to French gets French; everything else gets Arabic, which
-  // is the majority language of the audience.
-  const nav = (navigator.language || 'ar').toLowerCase();
-  return nav.startsWith('fr') ? 'fr' : 'ar';
+  // Arabic is the default for everyone (user decision 2026-12-21).
+  // French only via the toggle (?lang=fr or stored choice).
+  return 'ar';
 }
 
 export function I18nProvider({ children }) {

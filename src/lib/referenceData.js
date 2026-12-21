@@ -743,6 +743,29 @@ export const FALLBACK_CATEGORIES = [
   ]
  },
  {
+  "id": 25,
+  "slug": "formation",
+  "name_ar": "مراكز تكوين",
+  "name_fr": "Centres de formation",
+  "icon": "graduation-cap",
+  "sort_order": 225,
+  "is_regulated": false,
+  "is_active": true,
+  "keywords": [
+   "تكوين",
+   "مركز تكوين",
+   "لغات",
+   "إعلامية",
+   "شهادة",
+   "formation",
+   "centre de formation",
+   "langues",
+   "informatique",
+   "certification",
+   "cours"
+  ]
+ },
+ {
   "id": 24,
   "slug": "services-pro",
   "name_ar": "خدمات إدارية ومحاسبة",
