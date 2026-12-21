@@ -39,9 +39,15 @@ export default function SearchResults() {
     minRating: params.get('r') ?? 0,
     availableOnly: params.get('av') === '1',
     verifiedOnly: params.get('v') === '1',
+    sort: params.get('s') ?? 'recommended',
   }), [debouncedQuery, category, params]);
 
-  const { items, total, loading, error, hasMore, loadMore, retry } = useProviderSearch(filters);
+  const { items: rawItems, total, loading, error, hasMore, loadMore, retry } = useProviderSearch(filters);
+  const items = useMemo(() => {
+    if (filters.sort === 'rating') return [...rawItems].sort((a, b) => (b.rating_avg ?? 0) - (a.rating_avg ?? 0) || (b.rating_count ?? 0) - (a.rating_count ?? 0));
+    if (filters.sort === 'reviews') return [...rawItems].sort((a, b) => (b.rating_count ?? 0) - (a.rating_count ?? 0));
+    return rawItems;
+  }, [rawItems, filters.sort]);
 
   const categoryName = category ? (locale === 'fr' ? category.name_fr : category.name_ar) : null;
   useSeo({
@@ -63,11 +69,11 @@ export default function SearchResults() {
     const next = new URLSearchParams(params);
     const map = {
       categorySlug: 'c', wilayaId: 'w', minRating: 'r',
-      availableOnly: 'av', verifiedOnly: 'v', query: 'q',
+      availableOnly: 'av', verifiedOnly: 'v', query: 'q', sort: 's',
     };
     const param = map[key];
     if (key === 'query') { setQueryInput(value ?? ''); }
-    if (value === null || value === '' || value === false || value === '0') next.delete(param);
+    if (value === null || value === '' || value === false || value === '0' || value === 'recommended') next.delete(param);
     else next.set(param, value === true ? '1' : String(value));
     if (key === 'categorySlug' && value) next.delete('cid');
     setParams(next, { replace: true });

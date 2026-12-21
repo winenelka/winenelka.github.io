@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, MapPin, Plus } from 'lucide-react';
+import { Briefcase, MapPin, Plus, Star } from 'lucide-react';
 import { Button, EmptyState, Field, Notice, Spinner } from '../components/ui/index.jsx';
 import { useI18n } from '../i18n/index.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useUI } from '../context/UIContext.jsx';
 import { useReference } from '../context/ReferenceContext.jsx';
-import { createJobRequest, fetchJobRequests } from '../lib/api.js';
+import { createJobRequest, fetchJobRequests, fetchMyLeads, submitReview } from '../lib/api.js';
 import { formatTnd, relativeTime } from '../lib/format.js';
 import { useSeo } from '../lib/seo.js';
 
@@ -20,11 +20,32 @@ export default function Requests() {
   const [loading, setLoading] = useState(true);
   const [formOpen, setFormOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [myLeads, setMyLeads] = useState([]);
+  const [reviewDraft, setReviewDraft] = useState({});
+  const [reviewed, setReviewed] = useState({});
   const [draft, setDraft] = useState({
     title: '', description: '', category_id: '', wilaya_id: '', budget_tnd: '',
   });
 
   useSeo({ title: t('requests.title'), description: t('requests.sub'), locale });
+
+  useEffect(() => {
+    if (user) fetchMyLeads({ asProvider: false }).then((rows) => setMyLeads(rows ?? [])).catch(() => setMyLeads([]));
+  }, [user]);
+
+  async function sendReview(lead) {
+    const d = reviewDraft[lead.id] ?? {};
+    if (!d.rating) { notify(t('review.rate'), 'error'); return; }
+    try {
+      await submitReview({ leadId: lead.id, rating: d.rating, comment: d.comment ?? '' });
+      setReviewed((r) => ({ ...r, [lead.id]: true }));
+      notify(t('review.done'), 'success');
+    } catch (err) {
+      if (String(err.message).includes('duplicate') || String(err.message).includes('unique')) {
+        setReviewed((r) => ({ ...r, [lead.id]: true }));
+      } else notify(err.message || t('error.generic'), 'error');
+    }
+  }
 
   useEffect(() => {
     fetchJobRequests({})
@@ -113,6 +134,39 @@ export default function Requests() {
             <Button type="button" variant="ghost" onClick={() => setFormOpen(false)}>{t('action.cancel')}</Button>
           </div>
         </form>
+      ) : null}
+
+      {user && myLeads.length ? (
+        <section>
+          <h2 className="section-title">{t('review.myContacts')}</h2>
+          <div className="request-list">
+            {myLeads.map((lead) => (
+              <article key={lead.id} className="request-card">
+                <header><b>{lead.client_name || '—'}</b><small>{relativeTime(lead.created_at, locale)}</small></header>
+                {reviewed[lead.id] ? <p>{t('review.already')} ⭐</p>
+                  : lead.status === 'won' ? (
+                    <div>
+                      <div role="radiogroup" aria-label={t('review.title')} style={{ display: 'flex', gap: 4 }}>
+                        {[1,2,3,4,5].map((n) => (
+                          <button key={n} type="button" aria-label={`${n}`}
+                            onClick={() => setReviewDraft((d) => ({ ...d, [lead.id]: { ...d[lead.id], rating: n } }))}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 6 }}>
+                            <Star size={26} fill={(reviewDraft[lead.id]?.rating ?? 0) >= n ? '#f5a623' : 'none'} color="#f5a623" />
+                          </button>
+                        ))}
+                      </div>
+                      <Field label={t('review.comment')}>
+                        <textarea rows="2" maxLength={600}
+                          value={reviewDraft[lead.id]?.comment ?? ''}
+                          onChange={(e) => setReviewDraft((d) => ({ ...d, [lead.id]: { ...d[lead.id], comment: e.target.value } }))} />
+                      </Field>
+                      <Button size="sm" onClick={() => sendReview(lead)}>{t('review.send')}</Button>
+                    </div>
+                  ) : <p><small>{t('review.waiting')}</small></p>}
+              </article>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       {loading ? <Spinner size={22} label={t('error.loading')} /> : requests.length ? (

@@ -19,6 +19,8 @@ export function FilterPanel({ open, onToggle, filters, setFilter, onClear, resul
   if (filters.query) activeChips.push({ key: 'query', label: filters.query });
   if (filters.availableOnly) activeChips.push({ key: 'availableOnly', label: t('search.availableOnly') });
   if (filters.verifiedOnly) activeChips.push({ key: 'verifiedOnly', label: t('search.verifiedOnly') });
+  if (Number(filters.minRating) > 0) activeChips.push({ key: 'minRating', label: t('search.ratingPlus', { n: filters.minRating }) });
+  if (filters.sort === 'rating') activeChips.push({ key: 'sort', label: t('search.sortRating') });
 
   return (
     <>
@@ -58,6 +60,14 @@ export function FilterPanel({ open, onToggle, filters, setFilter, onClear, resul
               <option value="3">{t('search.ratingPlus', { n: 3 })}</option>
               <option value="4">{t('search.ratingPlus', { n: 4 })}</option>
               <option value="4.5">{t('search.ratingPlus', { n: 4.5 })}</option>
+            </select>
+          </Field>
+
+          <Field label={t('search.sort')}>
+            <select value={filters.sort ?? 'recommended'} onChange={(e) => setFilter('sort', e.target.value)}>
+              <option value="recommended">{t('search.sortRecommended')}</option>
+              <option value="rating">{t('search.sortRating')}</option>
+              <option value="reviews">{t('search.sortReviews')}</option>
             </select>
           </Field>
 
