@@ -142,8 +142,8 @@ export default function Requests() {
           <div className="request-list">
             {myLeads.map((lead) => (
               <article key={lead.id} className="request-card">
-                <header><b>{lead.client_name || '—'}</b><small>{relativeTime(lead.created_at, locale)}</small></header>
-                {reviewed[lead.id] ? <p>{t('review.already')} ⭐</p>
+                <header><b>{lead.provider_name || lead.client_name || '—'}</b><small>{relativeTime(lead.created_at, locale)}</small></header>
+                {reviewed[lead.id] || lead.has_review ? <p>{t('review.already')} ⭐</p>
                   : lead.status === 'won' ? (
                     <div>
                       <div role="radiogroup" aria-label={t('review.title')} style={{ display: 'flex', gap: 4 }}>
