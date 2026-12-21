@@ -10,11 +10,13 @@ import {
 } from '../../lib/api.js';
 import { isValidTunisianPhone, normalizeTunisianPhone } from '../../lib/format.js';
 import { compressImage, MAX_UPLOAD_BYTES } from '../../lib/imageCompress.js';
+import { PROFESSIONS, OTHER } from '../../lib/professions.js';
 
 const EMPTY = {
   display_name: '', headline_ar: '', headline_fr: '', bio_ar: '', bio_fr: '',
   wilaya_id: '', delegation_id: '', sector: '', experience_years: '',
   service_radius_km: 15, availability: 'available', avatar_url: '',
+  age: '', height_cm: '', weight_kg: '',
 };
 
 export default function ProfileEditor() {
@@ -51,6 +53,15 @@ export default function ProfileEditor() {
     if (!form.wilaya_id) { setDelegations([]); return; }
     fetchDelegations(Number(form.wilaya_id)).then((d) => setDelegations(d ?? [])).catch(() => setDelegations([]));
   }, [form.wilaya_id]);
+
+  const profIndex = PROFESSIONS.findIndex(([ar, fr]) => ar === form.headline_ar || fr === form.headline_fr);
+  const profValue = profIndex >= 0 ? String(profIndex) : (form.headline_ar || form.headline_fr ? OTHER : '');
+  function setProfession(v) {
+    if (v === OTHER) { setForm((f) => ({ ...f, headline_ar: '', headline_fr: '' })); return; }
+    if (v === '') { setForm((f) => ({ ...f, headline_ar: '', headline_fr: '' })); return; }
+    const [ar, fr] = PROFESSIONS[Number(v)];
+    setForm((f) => ({ ...f, headline_ar: ar, headline_fr: fr }));
+  }
 
   function set(key, value) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -95,6 +106,9 @@ export default function ProfileEditor() {
         wilaya_id: Number(form.wilaya_id),
         delegation_id: form.delegation_id ? Number(form.delegation_id) : null,
         experience_years: form.experience_years === '' ? null : Number(form.experience_years),
+        age: form.age === '' || form.age == null ? null : Number(form.age),
+        height_cm: form.height_cm === '' || form.height_cm == null ? null : Number(form.height_cm),
+        weight_kg: form.weight_kg === '' || form.weight_kg == null ? null : Number(form.weight_kg),
         service_radius_km: Number(form.service_radius_km) || 15,
         // Completing the profile is what makes it appear in search results.
         onboarding_completed: true,
@@ -129,12 +143,26 @@ export default function ProfileEditor() {
 
       <div className="form-grid">
         <Field label={`${t('profile.form.headline')} (AR)`} error={errors.headline_ar}>
-          <input value={form.headline_ar} onChange={(e) => set('headline_ar', e.target.value)}
-            placeholder={t('profile.form.headlinePlaceholder')} />
+          <select value={profValue} onChange={(e) => setProfession(e.target.value)}>
+            <option value="">—</option>
+            {PROFESSIONS.map(([ar], i) => <option key={ar} value={i}>{ar}</option>)}
+            <option value={OTHER}>{t('profile.form.other')}</option>
+          </select>
+          {profValue === OTHER ? (
+            <input value={form.headline_ar} onChange={(e) => set('headline_ar', e.target.value)}
+              placeholder={t('profile.form.headlinePlaceholder')} style={{ marginTop: 8 }} />
+          ) : null}
         </Field>
         <Field label={`${t('profile.form.headline')} (FR)`}>
-          <input value={form.headline_fr} onChange={(e) => set('headline_fr', e.target.value)}
-            placeholder="Plombier professionnel" dir="ltr" />
+          <select value={profValue} onChange={(e) => setProfession(e.target.value)} dir="ltr">
+            <option value="">—</option>
+            {PROFESSIONS.map(([, fr], i) => <option key={fr} value={i}>{fr}</option>)}
+            <option value={OTHER}>{t('profile.form.other')}</option>
+          </select>
+          {profValue === OTHER ? (
+            <input value={form.headline_fr} onChange={(e) => set('headline_fr', e.target.value)}
+              placeholder="Plombier professionnel" dir="ltr" style={{ marginTop: 8 }} />
+          ) : null}
         </Field>
         <Field label={t('profile.form.wilaya')} error={errors.wilaya_id}>
           <select value={form.wilaya_id} onChange={(e) => { set('wilaya_id', e.target.value); set('delegation_id', ''); }} required>
@@ -158,6 +186,18 @@ export default function ProfileEditor() {
         <Field label={t('profile.form.experience')}>
           <input type="number" min="0" max="70" inputMode="numeric"
             value={form.experience_years ?? ''} onChange={(e) => set('experience_years', e.target.value)} />
+        </Field>
+        <Field label={t('profile.form.age')}>
+          <input type="number" min="16" max="100" inputMode="numeric"
+            value={form.age ?? ''} onChange={(e) => set('age', e.target.value)} />
+        </Field>
+        <Field label={t('profile.form.height')}>
+          <input type="number" min="100" max="250" inputMode="numeric"
+            value={form.height_cm ?? ''} onChange={(e) => set('height_cm', e.target.value)} />
+        </Field>
+        <Field label={t('profile.form.weight')}>
+          <input type="number" min="30" max="300" inputMode="numeric"
+            value={form.weight_kg ?? ''} onChange={(e) => set('weight_kg', e.target.value)} />
         </Field>
         <Field label={t('profile.form.radius')}>
           <input type="number" min="1" max="300" inputMode="numeric"

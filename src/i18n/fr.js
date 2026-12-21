@@ -157,6 +157,10 @@ export default {
 
   'profile.form.title': 'Informations du profil',
   'profile.form.displayName': 'Nom affiché',
+  'profile.form.other': 'Autre (saisie manuelle)',
+  'profile.form.age': 'Âge',
+  'profile.form.height': 'Taille (cm)',
+  'profile.form.weight': 'Poids (kg)',
   'profile.form.headline': 'Métier ou spécialité',
   'profile.form.headlinePlaceholder': 'Ex : plombier professionnel',
   'profile.form.bio': 'Présentation',

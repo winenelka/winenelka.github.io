@@ -1,0 +1,25 @@
+/** Synced profession list: choosing in AR sets FR automatically and vice versa. */
+export const PROFESSIONS = [
+  ['سبّاك', 'Plombier'], ['كهربائي', 'Électricien'], ['فني تكييف وتبريد', 'Technicien climatisation et froid'],
+  ['بنّاء', 'Maçon'], ['مقاول بناء', 'Entrepreneur en bâtiment'], ['دهّان', 'Peintre en bâtiment'],
+  ['نجّار', 'Menuisier'], ['حدّاد', 'Forgeron / métallier'], ['ألمنيوم وزجاج', 'Aluminium et vitrerie'],
+  ['صانع أقفال', 'Serrurier'], ['ميكانيكي سيارات', 'Mécanicien auto'], ['كهربائي سيارات', 'Électricien auto'],
+  ['مصلّح أجهزة منزلية', 'Réparateur électroménager'], ['مصلّح هواتف', 'Réparateur téléphones'],
+  ['تقني إعلامية', 'Technicien informatique'], ['عامل تنظيف', 'Agent de ménage'],
+  ['ناقل أثاث', 'Déménageur'], ['بستاني', 'Jardinier'], ['فلاح', 'Agriculteur'],
+  ['حلّاق', 'Coiffeur'], ['حلّاقة / تجميل', 'Coiffeuse / esthéticienne'], ['خيّاط', 'Tailleur'],
+  ['خيّاطة', 'Couturière'], ['طبّاخ', 'Cuisinier'], ['حلواني', 'Pâtissier'],
+  ['مصوّر', 'Photographe'], ['منظّم حفلات', 'Organisateur d’événements'], ['أستاذ دروس خصوصية', 'Professeur de cours particuliers'],
+  ['مدرّب / مركز تكوين', 'Formateur / centre de formation'], ['ممرّض', 'Infirmier'], ['ممرّضة', 'Infirmière'],
+  ['مرافق صحي', 'Aide-soignant'], ['محاسب', 'Comptable'], ['مستشار إداري', 'Conseiller administratif'],
+  ['مهندس مدني', 'Ingénieur civil'], ['مهندس معماري', 'Architecte'], ['تقني بناء', 'Technicien en bâtiment'],
+  ['عامل عزل وترميم', 'Spécialiste étanchéité et rénovation'], ['مركّب طاقة شمسية', 'Installateur solaire'],
+  ['لحّام', 'Soudeur'], ['عامل جبس وبلاكو', 'Plâtrier / plaquiste'], ['مبلّط', 'Carreleur'],
+  ['عامل مسابح', 'Pisciniste'], ['سائق', 'Chauffeur'], ['عامل توصيل', 'Livreur'],
+  ['حارس / أمن', 'Agent de sécurité'], ['مترجم', 'Traducteur'], ['مصمّم غرافيك', 'Graphiste'],
+  ['مطوّر ويب', 'Développeur web'], ['مسوّق رقمي', 'Marketing digital'], ['محامي', 'Avocat'],
+  ['طبيب', 'Médecin'], ['طبيب أسنان', 'Dentiste'], ['صيدلي', 'Pharmacien'],
+  ['مدرب رياضة', 'Coach sportif'], ['مدربة رياضة', 'Coach sportive'], ['عاملة منزلية', 'Aide ménagère'],
+  ['جليسة أطفال', 'Baby-sitter'], ['رعاية مسنين', 'Aide aux personnes âgées'], ['عامل عام', 'Ouvrier polyvalent'],
+];
+export const OTHER = '__other__';

@@ -159,6 +159,10 @@ export default {
 
   'profile.form.title': 'معلومات الملف المهني',
   'profile.form.displayName': 'الاسم المعروض',
+  'profile.form.other': 'أخرى (اكتب يدوياً)',
+  'profile.form.age': 'العمر',
+  'profile.form.height': 'الطول (سم)',
+  'profile.form.weight': 'الوزن (كغ)',
   'profile.form.headline': 'المهنة أو الاختصاص',
   'profile.form.headlinePlaceholder': 'مثال: سبّاك محترف',
   'profile.form.bio': 'نبذة مهنية',
