@@ -25,7 +25,7 @@ const STATIC_PATHS = [
 ];
 
 function entry(path, priority = '0.6', changefreq = 'weekly') {
-  return `  <url>\n    <loc>${SITE}${path}</loc>\n`
+  return `  <url>\n    <loc>${SITE}${path.replace(/&/g, '&amp;')}</loc>\n`
     + `    <changefreq>${changefreq}</changefreq>\n`
     + `    <priority>${priority}</priority>\n  </url>`;
 }
