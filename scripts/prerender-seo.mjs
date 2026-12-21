@@ -1,7 +1,7 @@
 /** Static SEO landing pages: /services/, /services/<cat>/, /services/<cat>/<wilaya-id>/
  * Real crawlable Arabic/French content so Google can index "سباك تونس",
  * "plombier Sfax", "جني الزيتون" etc. Each page links into the app search. */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { FALLBACK_CATEGORIES, FALLBACK_WILAYAS } from '../src/lib/referenceData.js';
 
 const SITE = 'https://winenelka.github.io';
@@ -71,4 +71,32 @@ for (const c of FALLBACK_CATEGORIES) {
     }));
   }
 }
+
+// App-route stubs: copy the built index.html into dist/<route>/ so GitHub
+// Pages returns HTTP 200 (not the 404.html fallback) for routes listed in
+// the sitemap, each with its own title/description/canonical. The React
+// app still boots from the stub and routes client-side.
+const APP_ROUTES = [
+  ['/search/', 'ابحث عن مهني في تونس | وين نلقى؟', 'ابحث عن سبّاك، كهربائي، دهّان أو أي مهني قريب منك في 24 ولاية، قارن التقييمات واتصل مجاناً.'],
+  ['/requests/', 'طلبات الخدمة | وين نلقى؟', 'انشر طلبك وخلي المهنيين القريبين منك في تونس يتصلوا بيك مباشرة، مجاناً ودون عمولة.'],
+  ['/pricing/', 'تسجيل المهنيين مجاناً | وين نلقى؟', 'مهني في تونس؟ سجّل مجاناً في مرحلة الانطلاق، بلا بطاقة بنكية وبلا عمولة، واظهر في أعلى نتائج البحث.'],
+  ['/guide/', 'دليل وين نلقى؟', 'كيفاش تلقى مهني موثوق في تونس، تقارن التقييمات وتتصل مباشرة — دليل الحريف والمهني.'],
+  ['/legal/terms/', 'شروط الاستعمال | وين نلقى؟', 'شروط استعمال منصة وين نلقى؟ Win Nalqa للخدمات والحرفيين في تونس.'],
+  ['/legal/privacy/', 'سياسة الخصوصية | وين نلقى؟', 'سياسة خصوصية منصة وين نلقى؟ Win Nalqa: كيفاش نحميو بيانات الحرفاء والمهنيين.'],
+];
+try {
+  const shell = await readFile('dist/index.html', 'utf8');
+  for (const [path, title, desc] of APP_ROUTES) {
+    const canonical = `${SITE}${path}`;
+    const html = shell
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+      .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`)
+      .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${canonical}$2`)
+      .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+      .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`);
+    await write(path, html);
+  }
+} catch (e) { console.warn('prerender-seo: app-route stubs skipped', e.message); }
+
 console.log(`prerender-seo: ${count} static pages written`);
