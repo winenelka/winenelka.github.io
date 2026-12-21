@@ -1,7 +1,7 @@
 import {
   Droplets, Zap, Wind, Hammer, Umbrella, Paintbrush, Ruler, Wrench, Square,
   KeyRound, Car, WashingMachine, Smartphone, Sparkles, Truck, Sprout, Waves,
-  Scissors, Shirt, ChefHat, Camera, GraduationCap, HeartPulse, Briefcase,
+  Scissors, Shirt, ChefHat, Camera, GraduationCap, HeartPulse, Briefcase, Leaf,
 } from 'lucide-react';
 
 /** Maps the `icon` column in public.categories to a component. */
@@ -30,6 +30,7 @@ const MAP = {
   'graduation-cap': GraduationCap,
   'heart-pulse': HeartPulse,
   briefcase: Briefcase,
+  leaf: Leaf,
 };
 
 export function categoryIcon(name) {

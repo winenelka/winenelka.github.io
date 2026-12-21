@@ -766,6 +766,27 @@ export const FALLBACK_CATEGORIES = [
   ]
  },
  {
+  "id": 26,
+  "slug": "recolte-olives",
+  "name_ar": "جني الزيتون",
+  "name_fr": "Cueillette des olives",
+  "icon": "leaf",
+  "sort_order": 235,
+  "is_regulated": false,
+  "is_active": true,
+  "keywords": [
+   "جني الزيتون",
+   "زيتون",
+   "جني",
+   "عمال فلاحة",
+   "موسم الزيتون",
+   "cueillette olives",
+   "olives",
+   "recolte",
+   "ouvrier agricole"
+  ]
+ },
+ {
   "id": 24,
   "slug": "services-pro",
   "name_ar": "خدمات إدارية ومحاسبة",

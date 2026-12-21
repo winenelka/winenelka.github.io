@@ -20,6 +20,6 @@ export const PROFESSIONS = [
   ['مطوّر ويب', 'Développeur web'], ['مسوّق رقمي', 'Marketing digital'], ['محامي', 'Avocat'],
   ['طبيب', 'Médecin'], ['طبيب أسنان', 'Dentiste'], ['صيدلي', 'Pharmacien'],
   ['مدرب رياضة', 'Coach sportif'], ['مدربة رياضة', 'Coach sportive'], ['عاملة منزلية', 'Aide ménagère'],
-  ['جليسة أطفال', 'Baby-sitter'], ['رعاية مسنين', 'Aide aux personnes âgées'], ['عامل عام', 'Ouvrier polyvalent'],
+  ['جليسة أطفال', 'Baby-sitter'], ['رعاية مسنين', 'Aide aux personnes âgées'], ['عامل جني زيتون', "Ouvrier cueillette d'olives"], ['عامل عام', 'Ouvrier polyvalent'],
 ];
 export const OTHER = '__other__';
