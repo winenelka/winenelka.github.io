@@ -6,7 +6,7 @@
   "description": "Win Nalqa — Tunisian services marketplace (AR/FR)",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && node scripts/postbuild.mjs && node scripts/prerender-seo.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint src --ext .js,.jsx",
     "sitemap": "node scripts/generate-sitemap.mjs"

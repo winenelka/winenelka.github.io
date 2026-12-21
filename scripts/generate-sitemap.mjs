@@ -31,6 +31,14 @@ function entry(path, priority = '0.6', changefreq = 'weekly') {
 }
 
 const parts = STATIC_PATHS.map(([p, pr, cf]) => entry(p, pr, cf));
+parts.push(entry('/services/', '0.9', 'weekly'));
+try {
+  const { FALLBACK_CATEGORIES, FALLBACK_WILAYAS } = await import('../src/lib/referenceData.js');
+  for (const c of FALLBACK_CATEGORIES) {
+    parts.push(entry(`/services/${c.slug}/`, '0.85', 'weekly'));
+    for (const w of FALLBACK_WILAYAS) parts.push(entry(`/services/${c.slug}/${w.id}/`, '0.75', 'weekly'));
+  }
+} catch (e) { console.warn('sitemap: fallback categories unavailable', e.message); }
 
 if (url && key) {
   try {
